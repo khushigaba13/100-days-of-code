@@ -6,13 +6,13 @@ int main() {
     int n = 0;
     int c;
 
-    /* skip to the '[' that opens the array values (skip an empty "[]" after arr) */
+    /* find the '[' that opens the values (skip the empty "[]" in arr[]) */
     int opened = 0;
     while (!opened && (c = getchar()) != EOF) {
         if (c == '[') {
             int d = getchar();
             if (d == ']') {
-                continue;   /* this was "arr[]", keep looking */
+                continue;
             }
             ungetc(d, stdin);
             opened = 1;
@@ -29,4 +29,55 @@ int main() {
                 c = getchar();
             }
             while (c != EOF && isdigit(c)) {
-                val = val *
+                val = val * 10 + (c - '0');
+                c = getchar();
+            }
+            if (n < 10000) {
+                arr[n++] = sign * val;
+            }
+            if (c == ']' || c == EOF) {
+                break;
+            }
+        }
+    }
+
+    /* read the rest of the input; k follows the last '=' */
+    int k = 0;
+    int lastEquals = -1;
+    char rest[1000];
+    int len = 0;
+    while ((c = getchar()) != EOF && len < 999) {
+        rest[len++] = (char)c;
+    }
+    rest[len] = '\0';
+
+    for (int i = 0; i < len; i++) {
+        if (rest[i] == '=') {
+            lastEquals = i;
+        }
+    }
+    if (lastEquals < 0 || sscanf(rest + lastEquals + 1, "%d", &k) != 1) {
+        printf("Invalid input\n");
+        return 0;
+    }
+
+    if (k <= 0 || k > n) {
+        printf("Invalid input\n");
+        return 0;
+    }
+
+    /* insertion sort */
+    for (int i = 1; i < n; i++) {
+        long long key = arr[i];
+        int j = i - 1;
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+
+    printf("%lld\n", arr[k - 1]);
+
+    return 0;
+}
