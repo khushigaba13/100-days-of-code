@@ -24,4 +24,7 @@ int main() {
     fclose(fp);
 
     printf("Vowels: %d\n", vowels);
-    printf("Consonants:
+    printf("Consonants: %d\n", consonants);
+
+    return 0;
+}
