@@ -22,4 +22,55 @@ int main() {
                 val = val * 10 + (c - '0');
                 c = getchar();
             }
-            if (n
+            if (n < 10000) {
+                arr[n++] = sign * val;
+            }
+            if (c == ']' || c == EOF) {
+                break;
+            }
+        }
+    }
+
+    /* read the rest of the input; k follows the last '=' */
+    int k = 0;
+    int lastEquals = -1;
+    char rest[1000];
+    int len = 0;
+    while ((c = getchar()) != EOF && len < 999) {
+        rest[len++] = (char)c;
+    }
+    rest[len] = '\0';
+
+    for (int i = 0; i < len; i++) {
+        if (rest[i] == '=') {
+            lastEquals = i;
+        }
+    }
+    if (lastEquals < 0 || sscanf(rest + lastEquals + 1, "%d", &k) != 1) {
+        printf("Invalid input\n");
+        return 0;
+    }
+
+    if (k <= 0 || k > n) {
+        printf("Invalid input\n");
+        return 0;
+    }
+
+    /* sliding window */
+    long long windowSum = 0;
+    for (int i = 0; i < k; i++) {
+        windowSum += arr[i];
+    }
+    long long maxSum = windowSum;
+
+    for (int i = k; i < n; i++) {
+        windowSum += arr[i] - arr[i - k];
+        if (windowSum > maxSum) {
+            maxSum = windowSum;
+        }
+    }
+
+    printf("%lld\n", maxSum);
+
+    return 0;
+}
