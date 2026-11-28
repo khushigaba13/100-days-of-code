@@ -20,4 +20,25 @@ int main() {
             }
             while (c != EOF && isdigit(c)) {
                 val = val * 10 + (c - '0');
-                c =
+                c = getchar();
+            }
+            if (n < 10000) {
+                nums[n++] = sign * val;
+            }
+            if (c == ']' || c == EOF) {
+                break;
+            }
+        }
+    }
+
+    /* expected sum of 0..n minus the actual sum */
+    long long expected = (long long)n * (n + 1) / 2;
+    long long actual = 0;
+    for (int i = 0; i < n; i++) {
+        actual += nums[i];
+    }
+
+    printf("%lld\n", expected - actual);
+
+    return 0;
+}
