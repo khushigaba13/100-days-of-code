@@ -25,3 +25,10 @@ int main() {
     if (len == 0 || text[len - 1] != '\n') {
         fputc('\n', fp);
     }
+
+    fclose(fp);
+
+    printf("File updated successfully with appended text.\n");
+
+    return 0;
+}
