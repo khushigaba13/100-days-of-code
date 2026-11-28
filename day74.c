@@ -30,3 +30,6 @@ int main() {
     fclose(dest);
 
     printf("File copied successfully to %s\n", destName);
+
+    return 0;
+}
