@@ -19,3 +19,13 @@ int main() {
         if (c >= 'a' && c <= 'z') {
             c = c - 'a' + 'A';
         }
+        fputc(c, out);
+    }
+
+    fclose(in);
+    fclose(out);
+
+    printf("File converted successfully. Result saved in output.txt\n");
+
+    return 0;
+}
