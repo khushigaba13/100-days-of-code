@@ -16,7 +16,7 @@ int main() {
 
     /* lastSeen[ch] = index after the last occurrence of ch (0 means not seen) */
     int lastSeen[256] = {0};
-    int start = 0;      /* start of the current window */
+    int start = 0;      /* left edge of the current window */
     int best = 0;
 
     for (int i = 0; i < n; i++) {
@@ -24,3 +24,13 @@ int main() {
         if (lastSeen[ch] > start) {
             start = lastSeen[ch];
         }
+        lastSeen[ch] = i + 1;
+        if (i - start + 1 > best) {
+            best = i - start + 1;
+        }
+    }
+
+    printf("%d\n", best);
+
+    return 0;
+}
